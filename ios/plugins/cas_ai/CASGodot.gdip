@@ -1,0 +1,17 @@
+[config]
+
+name="CASGodot"
+binary="CASGodot.xcframework"
+initialization="cas_godot_init"
+deinitialization="cas_godot_deinit"
+
+[dependencies]
+
+linked=[]
+embedded=[]
+system=[]
+capabilities=[]
+files=[]
+linker_flags=[]
+
+[plist]

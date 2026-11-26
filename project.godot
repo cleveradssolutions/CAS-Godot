@@ -1,0 +1,39 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="CAS.AI Godot Example"
+run/main_scene="res://example/main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.png"
+
+[autoload]
+
+CASMobileAds="*res://addons/cas_ai/cas_mobile_ads.gd"
+
+[cas_ai]
+
+ios/cas_id="6760011801"
+ios/sdk_version=""
+android/sdk_version=""
+
+[display]
+
+window/handheld/orientation=6
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/cas_ai/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

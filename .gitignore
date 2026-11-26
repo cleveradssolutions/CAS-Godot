@@ -1,0 +1,16 @@
+.godot/
+Example-Xcode-Project/
+*.ipa
+Source/iOS/.build/
+build/
+__pycache__/
+
+# Android
+/android/
+.gradle/
+.idea/
+**/build/
+local.properties
+*.apk
+*.aab
+*.iml
