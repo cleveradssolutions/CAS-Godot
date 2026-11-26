@@ -9,7 +9,7 @@ This repository contains the official Godot plugin for CAS.AI, allowing Godot de
 The plugin works on mobile platforms only: on desktop, web and consoles the same game code runs without ads.
 
 ## Documentation
-For setup instructions, usage examples, and API details, refer to the [Developer Guide](https://docs.page/cleveradssolutions/docs/Godot).
+For setup instructions, usage examples, and API details, refer to the [Developer Guide](https://docs.page/cleveradssolutions/docs/godot).
 
 ## Downloads
 Download `CAS-Godot-<version>.zip` from the [latest release](https://github.com/cleveradssolutions/CAS-Godot/releases/latest) and copy the `addons/cas_ai/` and `ios/plugins/cas_ai/` folders into your Godot project.
