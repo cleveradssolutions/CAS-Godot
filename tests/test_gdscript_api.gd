@@ -111,6 +111,10 @@ func _test_native() -> void:
 	var cas: Node = CASScript.new()
 	_check(cas.is_supported(), "supported")
 	_check(cas.get_sdk_version() == "4.8.4-fake", "sdk version")
+	_check(CASScript._missing_native_methods(native).is_empty(), "native contract complete")
+	var empty := Object.new()
+	_check(CASScript._missing_native_methods(empty).has("set_ad_buffer_size"), "missing native methods reported")
+	empty.free()
 
 	var options := CASInitOptions.new()
 	options.cas_id = "123"

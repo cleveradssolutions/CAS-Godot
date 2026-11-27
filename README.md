@@ -13,6 +13,7 @@ For setup instructions, usage examples, and API details, refer to the [Developer
 
 ## Downloads
 Download `CAS-Godot-<version>.zip` from the [latest release](https://github.com/cleveradssolutions/CAS-Godot/releases/latest) and copy the `addons/cas_ai/` and `ios/plugins/cas_ai/` folders into your Godot project.
+Requires Godot 4.5 or later.
 
 ## Sample application
 This repository is also the sample project: open `project.godot` in Godot, the sample scene is `example/main.tscn`.
@@ -28,4 +29,4 @@ This Godot plugin is built on top of the official native CAS.AI SDKs:
 - [CAS.AI iOS SDK (GitHub)](https://github.com/cleveradssolutions/CAS-iOS)
   Native iOS SDK for Swift and Objective-C applications.
 
-Refer to these repositories for follow the latest releases, changelogs, or to report platform-specific issues.
+Refer to these repositories to follow the latest releases, changelogs, or to report platform-specific issues.

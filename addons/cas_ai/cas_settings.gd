@@ -13,7 +13,6 @@ const KEY_ANDROID_CAS_ID := "cas_ai/android/cas_id"
 const KEY_IOS_SDK_VERSION := "cas_ai/ios/sdk_version"
 const KEY_IOS_SOLUTION := "cas_ai/ios/solution"
 const KEY_IOS_ADAPTERS := "cas_ai/ios/adapters"
-const KEY_IOS_ADMOB_APP_ID := "cas_ai/ios/admob_app_id"
 const KEY_IOS_TRACKING_USAGE := "cas_ai/ios/tracking_usage_description"
 const KEY_ANDROID_SDK_VERSION := "cas_ai/android/sdk_version"
 const KEY_ANDROID_SOLUTION := "cas_ai/android/solution"
@@ -87,7 +86,6 @@ static func register() -> void:
 	# Extra products, e.g. "CASMediationChartboost".
 	_add(KEY_IOS_ADAPTERS, PackedStringArray(), TYPE_PACKED_STRING_ARRAY)
 	# Empty: Google sample App ID (test ads only).
-	_add(KEY_IOS_ADMOB_APP_ID, "", TYPE_STRING, PROPERTY_HINT_PLACEHOLDER_TEXT, IOS_ADMOB_TEST_APP_ID)
 	_add(KEY_IOS_TRACKING_USAGE, IOS_TRACKING_USAGE, TYPE_STRING, PROPERTY_HINT_MULTILINE_TEXT)
 	_add(KEY_ANDROID_SDK_VERSION, ANDROID_SDK_VERSION, TYPE_STRING)
 	_add(KEY_ANDROID_SOLUTION, 1, TYPE_INT, PROPERTY_HINT_ENUM, ANDROID_SOLUTION_HINT)
@@ -124,11 +122,6 @@ static func get_ios_package_products() -> PackedStringArray:
 static func is_ios_google_ads_included() -> bool:
 	var solution := int(ProjectSettings.get_setting(KEY_IOS_SOLUTION, 1))
 	return solution > 0 or get_ios_package_products().has(IOS_GOOGLE_ADS_PRODUCT)
-
-
-## Empty when not set.
-static func get_ios_admob_app_id() -> String:
-	return str(ProjectSettings.get_setting(KEY_IOS_ADMOB_APP_ID, "")).strip_edges()
 
 
 static func get_ios_tracking_usage_description() -> String:

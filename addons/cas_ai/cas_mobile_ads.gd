@@ -25,6 +25,12 @@ signal consent_flow_dismissed(status: CASInitStatus.ConsentFlowStatus)
 
 const Settings := preload("res://addons/cas_ai/cas_settings.gd")
 const NATIVE_SINGLETON := "CASGodot"
+## Methods of the native plugin that this GDScript API calls.
+const _NATIVE_METHODS: PackedStringArray = [
+	"initialize", "is_initialized", "get_sdk_version", "show_consent_flow", "set_settings",
+	"load_ad", "set_ad_buffer_size", "get_loaded_ad_count", "get_ad_content_info", "is_ad_loaded",
+	"show_ad", "hide_ad", "get_ad_rect", "destroy_ad", "set_ad_options", "restart_interstitial_interval",
+]
 
 enum Gender {
 	UNKNOWN = 0,
@@ -49,6 +55,10 @@ func _init() -> void:
 		_native.initialized.connect(_on_native_initialized)
 		_native.consent_flow_dismissed.connect(_on_native_consent_flow_dismissed)
 		_native.ad_event.connect(_on_native_ad_event)
+		var missing := _missing_native_methods(_native)
+		if not missing.is_empty():
+			push_error("[CAS.AI] The native CAS.AI plugin does not match the GDScript API, missing: %s. Use addons/cas_ai and ios/plugins/cas_ai from the same release." \
+					% ", ".join(missing))
 	interstitial = CASInterstitial.new(_native)
 	rewarded = CASRewarded.new(_native)
 	app_open = CASAppOpen.new(_native)
@@ -176,3 +186,16 @@ func _on_native_ad_event(format: int, event: int, data: Dictionary) -> void:
 	var ad: CASAd = _ads.get(format)
 	if ad != null:
 		ad._handle_event(event, data)
+
+
+## Godot before 4.7 cannot list the methods of an Android plugin: nothing is reported there.
+static func _missing_native_methods(native: Object) -> PackedStringArray:
+	var missing := PackedStringArray()
+	var is_java := native.get_class() == "JNISingleton"
+	if is_java and not native.has_method("has_java_method"):
+		return missing
+	for method in _NATIVE_METHODS:
+		var found: bool = native.call("has_java_method", method) if is_java else native.has_method(method)
+		if not found:
+			missing.append(method)
+	return missing

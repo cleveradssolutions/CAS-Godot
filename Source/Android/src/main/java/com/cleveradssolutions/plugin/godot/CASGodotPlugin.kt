@@ -53,8 +53,8 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
     }
 
     private data class ScreenOptions(
-        var preloadCount: Int = 0,
-        var autoload: Boolean = false,
+        // 0: one ad loaded by load_ad only. 1...4: that many ads with autoload.
+        var bufferSize: Int = 0,
         var autoshow: Boolean = false,
         var placement: String? = null,
         var minInterval: Int = 0,
@@ -260,7 +260,7 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
     private fun applyScreenOptions(format: Int, ad: ScreenAdContent) {
         val options = screens[format] ?: return
 
-        ad.isAutoloadEnabled = options.preloadCount > 0 || options.autoload
+        ad.isAutoloadEnabled = options.bufferSize > 0
         ad.placement = options.placement
 
         when (ad) {
@@ -317,8 +317,8 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
 
     private fun updatePool(format: Int) {
         val options = screens[format] ?: return
-        val count = maxOf(1, options.preloadCount)
-        val autoload = options.preloadCount > 0 || options.autoload
+        val count = maxOf(1, options.bufferSize)
+        val autoload = options.bufferSize > 0
 
         when (format) {
             INTERSTITIAL -> interstitialPool?.let { pool ->
@@ -326,7 +326,7 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
                 pool.forEachAd {
                     applyScreenOptions(format, it)
                 }
-                if (options.preloadCount > 0) {
+                if (options.bufferSize > 0) {
                     pool.loadMissing()
                 }
             }
@@ -336,7 +336,7 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
                 pool.forEachAd {
                     applyScreenOptions(format, it)
                 }
-                if (options.preloadCount > 0) {
+                if (options.bufferSize > 0) {
                     pool.loadMissing()
                 }
             }
@@ -346,7 +346,7 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
                 pool.forEachAd {
                     applyScreenOptions(format, it)
                 }
-                if (options.preloadCount > 0) {
+                if (options.bufferSize > 0) {
                     pool.loadMissing()
                 }
             }
@@ -354,11 +354,11 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
     }
 
     @UsedByGodot
-    fun preload_ad(format: Int, count: Int) {
+    fun set_ad_buffer_size(format: Int, size: Int) {
         if (format !in INTERSTITIAL..APP_OPEN) return
 
         runOnHostThread {
-            screens[format]?.preloadCount = count.coerceIn(0, 4)
+            screens[format]?.bufferSize = size.coerceIn(0, ScreenAdPool.MAX_BUFFER_SIZE)
 
             if (initialized) {
                 updatePool(format)
@@ -593,7 +593,6 @@ class CASGodotPlugin(godot: Godot) : GodotPlugin(godot) {
 
                 for ((key, value) in options) {
                     when (key) {
-                        "autoload_enabled" -> config.autoload = value as Boolean
                         "autoshow_enabled" ->
                             if (format != REWARDED) {
                                 config.autoshow = value as Boolean

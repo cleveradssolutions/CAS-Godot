@@ -141,14 +141,17 @@ static func build_plist_content(cas_id: String, admob_app_id: String, is_debug: 
 	if not cas_id.is_empty() and cas_id != DEMO_CAS_ID and not has_key.call("CASAIAppIdentifier"):
 		content += _string("CASAIAppIdentifier", cas_id)
 
-	if Settings.is_ios_google_ads_included() and not has_key.call("GADApplicationIdentifier"):
+	if has_key.call("GADApplicationIdentifier"):
+		push_error("[CAS.AI] Remove GADApplicationIdentifier from Additional Plist Content of the iOS export preset: the AdMob App ID comes from the CAS config of the CAS ID")
+	elif Settings.is_ios_google_ads_included():
 		# Google Mobile Ads SDK terminates the app at launch without an App ID.
+		# The App ID comes only from the CAS config; without it the Google sample App ID (test ads only).
 		var app_id := admob_app_id
 		if app_id.is_empty():
 			app_id = Settings.IOS_ADMOB_TEST_APP_ID
 			if not is_debug:
-				push_warning("[CAS.AI] AdMob App ID is not set (%s) and not found in the CAS config: release build uses the Google sample App ID (test ads only)" \
-						% Settings.KEY_IOS_ADMOB_APP_ID)
+				push_warning("[CAS.AI] AdMob App ID is not found in the CAS config of %s: the release build uses the Google sample App ID (test ads only)" \
+						% cas_id)
 		content += _string("GADApplicationIdentifier", app_id)
 		content += _bool("GADDelayAppMeasurementInit", true)
 		content += _bool("GADNativeAdValidatorEnabled", false)

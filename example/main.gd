@@ -13,6 +13,7 @@ func _ready() -> void:
 	_bind_banner(CASMobileAds.banner, "Banner", %ToggleBanner)
 	_bind_banner(CASMobileAds.mrec, "MREC", %ToggleMrec)
 	%MoveBanner.pressed.connect(_move_banner)
+	%BufferInterstitial.pressed.connect(_toggle_interstitial_buffer)
 	CASMobileAds.mrec.position = CASBanner.Position.TOP_CENTER
 
 	CASMobileAds.initialized.connect(func(status: CASInitStatus): _print("Initialized: %s" % status))
@@ -39,7 +40,7 @@ func _bind_format(ad: CASFullscreenAd, name: String, load_button: Button, show_b
 		if not ad.is_loaded():
 			_print(name + ": not loaded")
 		ad.show())
-	ad.loaded.connect(func(): _print(name + ": loaded"))
+	ad.loaded.connect(func(): _print("%s: loaded, %d ready" % [name, ad.get_loaded_count()]))
 	ad.failed_to_load.connect(func(error: CASAdError): _print("%s: failed to load: %s" % [name, error]))
 	ad.showed.connect(func(): _print(name + ": showed"))
 	ad.failed_to_show.connect(func(error: CASAdError): _print("%s: failed to show: %s" % [name, error]))
@@ -65,6 +66,15 @@ func _bind_banner(ad: CASBanner, name: String, toggle_button: Button) -> void:
 	ad.failed_to_load.connect(func(error: CASAdError): _print("%s: failed to load: %s" % [name, error]))
 	ad.clicked.connect(func(): _print(name + ": clicked"))
 	ad.impression.connect(func(info: CASAdContentInfo): _print("%s: impression %s" % [name, info]))
+
+
+## Buffer 0: load() before each show(). Buffer 2: two ads kept loaded automatically.
+func _toggle_interstitial_buffer() -> void:
+	var interstitial := CASMobileAds.interstitial
+	var size := 0 if interstitial.get_preloaded_buffer_size() > 0 else 2
+	interstitial.set_preloaded_buffer_size(size)
+	%BufferInterstitial.text = "Buffer: %d" % size
+	_print("Interstitial: buffer size %d" % size)
 
 
 func _move_banner() -> void:

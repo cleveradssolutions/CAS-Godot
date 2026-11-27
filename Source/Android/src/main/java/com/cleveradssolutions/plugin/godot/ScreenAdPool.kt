@@ -4,14 +4,14 @@ import com.cleveradssolutions.sdk.screen.ScreenAdContent
 
 internal class ScreenAdPool<T : ScreenAdContent>(private val createAd: () -> T) {
     companion object {
-        const val MAX_PRELOADED_ADS = 4
+        const val MAX_BUFFER_SIZE = 4
     }
 
-    private val ads = ArrayList<T>(MAX_PRELOADED_ADS)
+    private val ads = ArrayList<T>(MAX_BUFFER_SIZE)
 
     @Synchronized
     fun setTargetCount(count: Int, autoload: Boolean) {
-        val target = count.coerceIn(1, MAX_PRELOADED_ADS)
+        val target = count.coerceIn(1, MAX_BUFFER_SIZE)
 
         while (ads.size > target) {
             ads.removeAt(ads.lastIndex).destroy()

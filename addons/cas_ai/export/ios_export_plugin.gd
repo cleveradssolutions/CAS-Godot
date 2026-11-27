@@ -54,14 +54,11 @@ func _export_begin(features: PackedStringArray, is_debug: bool, path: String, fl
 	if not config.path.is_empty():
 		add_apple_embedded_platform_bundle_file(config.path)
 
-	var admob_app_id := Settings.get_ios_admob_app_id()
-	if admob_app_id.is_empty():
-		admob_app_id = config.admob_app_id
 	var existing_plist := ""
 	var preset := get_export_preset()
 	if preset != null:
 		existing_plist = str(preset.get_or_env("application/additional_plist_content", ""))
-	add_apple_embedded_platform_plist_content(IOSConfig.build_plist_content(cas_id, admob_app_id, is_debug, existing_plist))
+	add_apple_embedded_platform_plist_content(IOSConfig.build_plist_content(cas_id, config.admob_app_id, is_debug, existing_plist))
 
 
 func _export_file(path: String, type: String, features: PackedStringArray) -> void:
