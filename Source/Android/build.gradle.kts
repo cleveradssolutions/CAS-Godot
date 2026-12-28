@@ -4,7 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.2.21"
 }
 
-val casSdkVersion = "4.8.3"
+val casSdkVersion = "4.9.0"
 val godotVersion = "4.7.2.stable"
 
 android {

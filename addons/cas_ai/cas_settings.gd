@@ -3,10 +3,10 @@ extends RefCounted
 ## CAS.AI project settings (Project > Project Settings > CAS AI, advanced mode).
 
 const IOS_PACKAGE_URL := "https://github.com/cleveradssolutions/CAS-iOS"
-const IOS_SDK_VERSION := "4.8.3"
+const IOS_SDK_VERSION := "4.9.0"
 const IOS_BASE_PRODUCT := "CleverAdsSolutionsSPM"
 ## Version of the CAS Gradle Plugin and the CAS Android SDK.
-const ANDROID_SDK_VERSION := "4.8.3"
+const ANDROID_SDK_VERSION := "4.9.0"
 
 const KEY_IOS_CAS_ID := "cas_ai/ios/cas_id"
 const KEY_ANDROID_CAS_ID := "cas_ai/android/cas_id"
